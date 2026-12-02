@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "544280203025",
+    "project_id": "zeman-tech",
+    "storage_bucket": "zeman-tech.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544280203025:android:2e00ab37eb91bda24946b0",
+        "android_client_info": {
+          "package_name": "com.zemantech.app.zeman_tech"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcUyOgqqdBWndTSrEOf1W89fR5G14h4xo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

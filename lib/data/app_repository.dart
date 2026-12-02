@@ -11,6 +11,7 @@ class AppRepository extends ChangeNotifier implements IAppRepository {
   Future<void>? _initFuture;
 
   AppRepository._internal() {
+    _rebuildDiscoveryIndex();
     _initFuture = _initStorage();
   }
 
@@ -43,7 +44,7 @@ class AppRepository extends ChangeNotifier implements IAppRepository {
     notifyListeners();
   }
 
-  final List<AppModel> _apps = [
+  List<AppModel> _apps = [
     const AppModel(
       id: 'app-1',
       name: 'Zeman Cloud Sync',
@@ -178,6 +179,21 @@ class AppRepository extends ChangeNotifier implements IAppRepository {
     ),
   ];
 
+  Map<String, AppModel> _discoveryCodeIndex = {};
+
+  void _rebuildDiscoveryIndex() {
+    _discoveryCodeIndex = {
+      for (final app in _apps) app.discoveryCode.trim().toUpperCase(): app,
+    };
+  }
+
+  void updateCatalog(List<AppModel> newApps) {
+    if (newApps.isEmpty) return;
+    _apps = List.from(newApps);
+    _rebuildDiscoveryIndex();
+    notifyListeners();
+  }
+
   @override
   List<AppModel> get allApps => List.unmodifiable(_apps);
 
@@ -299,13 +315,7 @@ class AppRepository extends ChangeNotifier implements IAppRepository {
   @override
   AppModel? getAppByDiscoveryCode(String code) {
     if (code.trim().isEmpty) return null;
-    final cleanCode = code.trim().toUpperCase();
-    try {
-      return _apps.firstWhere(
-        (app) => app.discoveryCode.toUpperCase() == cleanCode,
-      );
-    } catch (_) {
-      return null;
-    }
+    final key = code.trim().toUpperCase();
+    return _discoveryCodeIndex[key];
   }
 }
